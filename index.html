@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌲 伊春+哈尔滨 · 夏日避暑攻略</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest-deep: #1a3c2a;
+    --forest-mid: #2d5a3f;
+    --pine: #3a7d4f;
+    --sage: #7a9f7e;
+    --moss: #b4c8a8;
+    --lichen: #d4e0c8;
+    --bark: #5c4332;
+    --sunlight: #f0c75e;
+    --sunlight-soft: #f7e8b0;
+    --cream: #fdf8f0;
+    --white: #ffffff;
+    --text: #2c2c2c;
+    --text-light: #5a5a5a;
+    --text-muted: #888888;
+    --card-shadow: 0 2px 20px rgba(26,60,42,0.08);
+    --card-shadow-hover: 0 8px 40px rgba(26,60,42,0.14);
+    --radius-sm: 10px;
+    --radius: 16px;
+    --radius-lg: 24px;
+    --radius-xl: 32px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans SC', -apple-system, sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.75;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Background texture ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 10%, rgba(122,159,126,0.08), transparent),
+      radial-gradient(ellipse 60% 50% at 80% 90%, rgba(180,200,168,0.10), transparent),
+      radial-gradient(ellipse 50% 40% at 50% 50%, rgba(240,199,94,0.05), transparent);
+    pointer-events: none;
+  }
+
+  /* ── Subtle grain overlay ── */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  /* ── Navigation ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(253,248,240,0.85);
+    backdrop-filter: blur(20px) saturate(1.4);
+    -webkit-backdrop-filter: blur(20px) saturate(1.4);
+    border-bottom: 1px solid rgba(26,60,42,0.08);
+    transition: all 0.3s ease;
+  }
+  nav.scrolled {
+    box-shadow: 0 1px 20px rgba(26,60,42,0.08);
+    background: rgba(253,248,240,0.94);
+  }
+  .nav-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    white-space: nowrap;
+  }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  .nav-inner a {
+    display: inline-block;
+    padding: 14px 16px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text-light);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: all 0.25s ease;
+    letter-spacing: 0.3px;
+    flex-shrink: 0;
+  }
+  .nav-inner a:hover,
+  .nav-inner a.active {
+    color: var(--forest-deep);
+    border-bottom-color: var(--pine);
+  }
+
+  /* ── Hero ── */
+  .hero {
+    position: relative;
+    padding: 80px 24px 70px;
+    text-align: center;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 80% at 50% 30%, rgba(58,125,79,0.12), transparent),
+      radial-gradient(ellipse 60% 60% at 50% 80%, rgba(122,159,126,0.07), transparent);
+    z-index: 0;
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(58,125,79,0.1);
+    color: var(--pine);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 16px;
+    border-radius: 100px;
+    letter-spacing: 1px;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: 'Noto Serif SC', 'STSong', serif;
+    font-size: clamp(36px, 5.5vw, 56px);
+    font-weight: 900;
+    color: var(--forest-deep);
+    line-height: 1.25;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+  }
+  .hero h1 .accent {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--pine) 0%, #4a9a5e 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero .subtitle {
+    font-size: 17px;
+    color: var(--text-light);
+    font-weight: 400;
+    margin-bottom: 8px;
+  }
+  .hero .route {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--bark);
+  }
+  .hero .route span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--white);
+    border: 1.5px solid rgba(26,60,42,0.12);
+    padding: 8px 18px;
+    border-radius: 100px;
+    white-space: nowrap;
+    transition: all 0.25s;
+  }
+  .hero .route .arrow {
+    background: none;
+    border: none;
+    color: var(--sage);
+    font-size: 18px;
+    padding: 0 2px;
+  }
+  .hero .dates {
+    margin-top: 20px;
+    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+
+  /* ── Floating leaves decoration ── */
+  .leaves {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .leaf {
+    position: absolute;
+    opacity: 0.07;
+    font-size: 40px;
+    animation: floatLeaf 14s ease-in-out infinite;
+  }
+  .leaf:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; font-size: 38px; }
+  .leaf:nth-child(2) { top: 20%; right: 8%; animation-delay: -3s; font-size: 44px; }
+  .leaf:nth-child(3) { top: 60%; left: 3%; animation-delay: -6s; font-size: 32px; }
+  .leaf:nth-child(4) { top: 70%; right: 5%; animation-delay: -9s; font-size: 48px; }
+  .leaf:nth-child(5) { top: 40%; left: 90%; animation-delay: -12s; font-size: 36px; }
+
+  @keyframes floatLeaf {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-18px) rotate(6deg); }
+    50% { transform: translateY(-6px) rotate(-3deg); }
+    75% { transform: translateY(-22px) rotate(4deg); }
+  }
+
+  /* ── Section common ── */
+  section {
+    max-width: 900px;
+    margin: 0 auto 16px;
+    padding: 0 24px;
+  }
+  .section-header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding-top: 16px;
+  }
+  .section-header .icon {
+    font-size: 36px;
+    margin-bottom: 12px;
+    display: block;
+  }
+  .section-header h2 {
+    font-family: 'Noto Serif SC', 'STSong', serif;
+    font-size: clamp(26px, 3.5vw, 34px);
+    font-weight: 700;
+    color: var(--forest-deep);
+    letter-spacing: 0.5px;
+  }
+  .section-header p {
+    margin-top: 8px;
+    color: var(--text-muted);
+    font-size: 14.5px;
+  }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 32px 28px;
+    margin-bottom: 24px;
+    box-shadow: var(--card-shadow);
+    border: 1px solid rgba(26,60,42,0.06);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+  }
+  .card:hover {
+    box-shadow: var(--card-shadow-hover);
+    transform: translateY(-2px);
+  }
+
+  /* ── Version switcher ── */
+  .version-tabs {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+  }
+  .version-tab {
+    padding: 12px 28px;
+    border-radius: 100px;
+    font-size: 15px;
+    font-weight: 600;
+    border: 2px solid rgba(26,60,42,0.15);
+    background: var(--white);
+    color: var(--text-light);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+  }
+  .version-tab:hover {
+    border-color: var(--sage);
+    color: var(--forest-mid);
+  }
+  .version-tab.active {
+    background: var(--forest-deep);
+    color: var(--white);
+    border-color: var(--forest-deep);
+  }
+
+  /* ── Itinerary table ── */
+  .itinerary-panel { display: none; }
+  .itinerary-panel.active { display: block; }
+
+  .itinerary-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 14px;
+  }
+  .itinerary-table thead th {
+    background: var(--forest-deep);
+    color: var(--white);
+    padding: 14px 12px;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    text-align: center;
+  }
+  .itinerary-table thead th:first-child { border-radius: var(--radius-sm) 0 0 0; }
+  .itinerary-table thead th:last-child { border-radius: 0 var(--radius-sm) 0 0; }
+  .itinerary-table tbody td {
+    padding: 14px 12px;
+    border-bottom: 1px solid rgba(26,60,42,0.07);
+    vertical-align: top;
+  }
+  .itinerary-table tbody tr {
+    transition: background 0.2s ease;
+  }
+  .itinerary-table tbody tr:hover {
+    background: rgba(122,159,126,0.06);
+  }
+  .itinerary-table tbody tr:last-child td:first-child { border-radius: 0 0 0 var(--radius-sm); }
+  .itinerary-table tbody tr:last-child td:last-child { border-radius: 0 0 var(--radius-sm) 0; }
+  .itinerary-table .day-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(58,125,79,0.1);
+    color: var(--pine);
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .itinerary-table .date-cell {
+    white-space: nowrap;
+    font-weight: 500;
+    color: var(--bark);
+    font-size: 13px;
+  }
+  .itinerary-table .desc-cell {
+    line-height: 1.65;
+  }
+  .itinerary-table .hotel-cell {
+    white-space: nowrap;
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+  .tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-right: 4px;
+  }
+  .tag-flight { background: #e8f0fe; color: #3b6fc2; }
+  .tag-nature { background: rgba(58,125,79,0.1); color: var(--pine); }
+  .tag-city { background: rgba(240,199,94,0.15); color: #8a6d15; }
+  .tag-food { background: rgba(220,100,80,0.1); color: #b8503a; }
+  .tag-train { background: rgba(122,159,126,0.12); color: var(--forest-mid); }
+
+  /* ── Alert / tip boxes ── */
+  .alert {
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    border-left: 4px solid;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .alert-warning {
+    background: rgba(240,199,94,0.12);
+    border-color: var(--sunlight);
+    color: #6d5518;
+  }
+  .alert-info {
+    background: rgba(122,159,126,0.08);
+    border-color: var(--sage);
+    color: var(--forest-mid);
+  }
+  .alert-tip {
+    background: rgba(180,200,168,0.15);
+    border-color: var(--moss);
+    color: #3d5a35;
+  }
+  .alert strong { display: block; margin-bottom: 4px; font-size: 15px; }
+
+  /* ── Info cards grid ── */
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+  }
+  .info-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--card-shadow);
+    border: 1px solid rgba(26,60,42,0.06);
+    transition: box-shadow 0.3s, transform 0.3s;
+  }
+  .info-card:hover {
+    box-shadow: var(--card-shadow-hover);
+    transform: translateY(-2px);
+  }
+  .info-card .card-icon { font-size: 28px; margin-bottom: 10px; }
+  .info-card h4 {
+    font-family: 'Noto Serif SC', 'STSong', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--forest-deep);
+    margin-bottom: 8px;
+  }
+  .info-card p, .info-card li {
+    font-size: 13.5px;
+    color: var(--text-light);
+    line-height: 1.7;
+  }
+  .info-card ul { list-style: none; padding: 0; }
+  .info-card ul li::before {
+    content: '· ';
+    color: var(--pine);
+    font-weight: 700;
+  }
+
+  /* ── Food list ── */
+  .food-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  .food-table th {
+    text-align: left;
+    padding: 10px 14px;
+    font-weight: 600;
+    color: var(--forest-deep);
+    border-bottom: 2px solid rgba(26,60,42,0.1);
+    font-size: 13px;
+  }
+  .food-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(26,60,42,0.05);
+    font-size: 13.5px;
+  }
+  .food-table tbody tr:hover { background: rgba(122,159,126,0.05); }
+
+  /* ── Budget table ── */
+  .budget-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  .budget-table th {
+    padding: 12px 16px;
+    font-weight: 600;
+    text-align: left;
+    border-bottom: 2px solid rgba(26,60,42,0.12);
+    color: var(--forest-deep);
+  }
+  .budget-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(26,60,42,0.06);
+  }
+  .budget-table tbody tr:hover { background: rgba(122,159,126,0.05); }
+  .budget-table .total-row {
+    font-weight: 700;
+    color: var(--pine);
+    background: rgba(58,125,79,0.04);
+  }
+
+  /* ── Checklist ── */
+  .checklist {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 10px;
+  }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 16px;
+    background: var(--white);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    box-shadow: 0 1px 4px rgba(26,60,42,0.04);
+    border: 1px solid rgba(26,60,42,0.04);
+  }
+  .checklist li .emoji { font-size: 20px; flex-shrink: 0; }
+
+  /* ── Footer ── */
+  footer {
+    text-align: center;
+    padding: 48px 24px 40px;
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  footer .big-tree {
+    font-size: 48px;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  /* ── Section divider ── */
+  .divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 8px 0;
+    color: var(--moss);
+    font-size: 18px;
+  }
+  .divider::before,
+  .divider::after {
+    content: '';
+    height: 1px;
+    width: 60px;
+    background: linear-gradient(to right, transparent, var(--moss), transparent);
+  }
+
+  /* ── Scroll animations ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── Mobile tweaks ── */
+  @media (max-width: 640px) {
+    .hero { padding: 50px 20px 44px; }
+    .hero h1 { font-size: 30px; }
+    .hero .route { gap: 4px; font-size: 13px; }
+    .hero .route span { padding: 6px 12px; font-size: 12px; }
+    .itinerary-table { font-size: 12px; }
+    .itinerary-table thead th,
+    .itinerary-table tbody td { padding: 10px 8px; }
+    .card { padding: 20px 16px; }
+    .info-grid { grid-template-columns: 1fr; }
+    .nav-inner a { padding: 12px 12px; font-size: 12px; }
+    .food-table { font-size: 12px; }
+    .food-table th, .food-table td { padding: 8px 10px; }
+    .checklist { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#overview">📋 概览</a>
+    <a href="#itinerary">🗺️ 行程</a>
+    <a href="#transport">🚗 交通</a>
+    <a href="#stay">🏨 住宿</a>
+    <a href="#food">🍜 美食</a>
+    <a href="#gear">🎒 装备</a>
+    <a href="#budget">💰 预算</a>
+    <a href="#tips">💡 贴士</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<header class="hero" id="overview">
+  <div class="leaves" aria-hidden="true">
+    <span class="leaf">🌿</span><span class="leaf">🍃</span><span class="leaf">🌱</span><span class="leaf">🪵</span><span class="leaf">🌲</span>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">2026 · 夏季避暑特辑</div>
+    <h1>闯入<span class="accent">小兴安岭</span>的<br>22°C 森林夏天</h1>
+    <p class="subtitle">伊春 + 哈尔滨 · 7~10天深度游攻略</p>
+    <div class="route">
+      <span>✈️ 北京</span><span class="arrow">→</span>
+      <span>🏙️ 哈尔滨</span><span class="arrow">→</span>
+      <span>🌲 伊春</span><span class="arrow">→</span>
+      <span>🏙️ 哈尔滨</span><span class="arrow">→</span>
+      <span>✈️ 北京</span>
+    </div>
+    <p class="dates">📅 出发日：2026年7月26日（周六） · 气温 21°C~28°C</p>
+  </div>
+</header>
+
+<!-- Itinerary -->
+<section id="itinerary">
+  <div class="section-header reveal">
+    <span class="icon">🗺️</span>
+    <h2>行程安排</h2>
+    <p>两个版本可选，根据假期长短灵活选择</p>
+  </div>
+
+  <div class="version-tabs reveal">
+    <button class="version-tab active" onclick="switchVersion('v8')">📌 8天7晚 · 经典版</button>
+    <button class="version-tab" onclick="switchVersion('v10')">🌿 10天9晚 · 深度慢游版</button>
+  </div>
+
+  <!-- 8-day itinerary -->
+  <div class="itinerary-panel active card reveal" id="v8">
+    <table class="itinerary-table">
+      <thead>
+        <tr><th>天数</th><th>日期</th><th>行程安排</th><th>住宿</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="day-num">D1</span></td>
+          <td class="date-cell">7/26 周六</td>
+          <td class="desc-cell"><span class="tag tag-flight">✈️ 飞行</span> 北京 → 哈尔滨，傍晚抵达。晚上逛<strong>中央大街</strong>（面包石街道+俄式建筑夜景），吃<strong>马迭尔冰棍</strong>（¥5），防洪纪念塔看松花江夜景</td>
+          <td class="hotel-cell">哈尔滨<br>中央大街附近</td>
+        </tr>
+        <tr>
+          <td><span class="day-num">D2</span></td>
+          <td class="date-cell">7/27 周日</td>
+          <td class="desc-cell"><span class="tag tag-city">🏙️ 城市</span> 清晨<strong>圣索菲亚大教堂</strong>（8点前人少！）→ <strong>中央大街</strong>深度逛 → <strong>松花江铁路桥</strong>拍照 → 傍晚<strong>斯大林公园</strong>看日落、坐江轮</td>
+          <td class="hotel-cell">哈尔滨</td>
+        </tr>
+        <tr>
+          <td><span class="day-num">D3</span></td>
+          <td class="date-cell">7/28 周一</td>
+          <td class="desc-cell"><span class="tag tag-train">🚗 移动</span> 哈尔滨 → 伊春（自驾约4-5h / 火车约7h），下午抵达后逛<strong>伊春森林博物馆</strong>、<strong>升辉市场</strong>，晚上<strong>伊春夜市</strong>吃铁锅炖</td>
+          <td class="hotel-cell">伊春市区</td>
+        </tr>
+        <tr>
+          <td><span class="day-num">D4</span></td>
+          <td class="date-cell">7/29 周二</td>
+          <td class="desc-cell"><span class="tag tag-nature">🌲 森林</span> <strong>五营国家森林公园</strong>全日游：亚洲最大原始红松林！乘坐<strong>少奇号森林小火车</strong> → 天赐湖 → 观涛塔俯瞰林海 → 400年古树群，慢慢逛一整天</td>
+          <td class="hotel-cell">汤旺河镇</td>
+        </tr>
+        <tr>
+          <td><span class="day-num">D5</span></td>
+          <td class="date-cell">7/30 周三</td>
+          <td class="desc-cell"><span class="tag tag-nature">🪨 奇石</span> 上午<strong>汤旺河林海奇石景区</strong>（伊春唯一5A！花岗岩奇石+"一线天"最窄仅40cm）→ 下午<strong>新青国家湿地公园</strong>看白头鹤、湿地日落</td>
+          <td class="hotel-cell">汤旺河镇<br>/嘉荫县</td>
+        </tr>
+        <tr>
+          <td><span class="day-num">D6</span></td>
+          <td class="date-cell">7/31 周四</td>
+          <td class="desc-cell"><span class="tag tag-nature">🏞️ 峡谷</span> <strong>茅兰沟国家森林公园</strong>（"北方九寨沟"）：峡谷瀑布+黑龙潭+仙女池 → 下午<strong>嘉荫恐龙地质公园</strong> → 傍晚<strong>黑龙江界江游船</strong>看中俄两岸风光</td>
+          <td class="hotel-cell">嘉荫县</td>
+        </tr>
+        <tr>
+          <td><span class="day-num">D7</span></td>
+          <td class="date-cell">8/1 周五</td>
+          <td class="desc-cell"><span class="tag tag-nature">🦌 萌宠</span> <strong>金山鹿苑</strong>（"东北小奈良"，建议下午4点前入园，光线最美、鹿群活跃）→ <strong>金祖峰</strong>登顶看云海日落（约40分钟登顶）</td>
+          <td class="hotel-cell">伊春市区</td>
+        </tr>
+        <tr>
+          <td><span class="day-num">D8</span></td>
+          <td class="date-cell">8/2 周六</td>
+          <td class="desc-cell"><span class="tag tag-flight">✈️ 返程</span> 伊春 → 哈尔滨（上午出发）→ 下午/傍晚 🛫 哈尔滨 → 北京</td>
+          <td class="hotel-cell">—</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 10-day itinerary -->
+  <div class="itinerary-panel card reveal" id="v10">
+    <table class="itinerary-table">
+      <thead>
+        <tr><th>天数</th><th>日期</th><th>行程安排</th><th>住宿</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="day-num">D1</span></td>
+          <td class="date-cell">7/26 周六</td>
+          <td class="desc-cell"><span class="tag tag-flight">✈️ 飞行</span> 北京 → 哈尔滨，傍晚抵达。<strong>中央大街</strong>夜景初探 + 马迭尔冰棍 + 松花江畔散步</td>
+          <td class="hotel-cell">哈尔滨</td>
+        </tr>
+        <tr>
+          <td><span class="day-num">D2</span></td>
+          <td class="date-cell">7/27 周日</td>
+          <td class="desc-cell"><span class="tag tag-city">🏙️ 城市</span> <strong>圣索菲亚教堂</strong>（早8点前！）→ <strong>道里菜市场</strong>（网红小吃）→ <strong>中央大街</strong>深度逛 → <strong>松花江铁路桥</strong> → 傍晚<strong>斯大林公园</strong>日落</td>
+          <td class="hotel-cell">哈尔滨</td>
+        </tr>
+        <tr>
+          <td><span class="day-num">D3</span></td>
+          <td class="date-cell">7/28 周一</td>
+          <td class="desc-cell"><span class="tag tag-city">🌞 岛屿</span> <strong>太阳岛</strong>一日游（5A景区，大门票免费需预约）：坐轮渡过江（¥5）→ 鹿苑喂鹿 → 松鼠岛 → 花卉园 → 天鹅湖 → 下午<strong>俄罗斯风情小镇</strong>或<strong>极地公园</strong>看白鲸</td>
+          <td class="hotel-cell">哈尔滨</td>
+        </tr>
+        <tr>
+          <td><span class="day-num">D4</span></td>
+          <td class="date-cell">7/29 周二</td>
+          <td class="desc-cell"><span class="tag tag-city">🏛️ 老城</span> 上午<strong>中华巴洛克街区</strong>（中西合璧百年建筑）→ <strong>老道外美食</strong>（张包铺排骨包子、老鼎丰糕点）→ 下午<span class="tag tag-train">🚗 移动</span> 出发去伊春</td>
+          <td class="hotel-cell">伊春市区</td>
+        </tr>
+        <tr>
+          <td><span class="day-num">D5</span></td>
+          <td class="date-cell">7/30 周三</td>
+          <td class="desc-cell"><span class="tag tag-nature">🌲 森林</span> <strong>五营国家森林公园</strong>全日慢游：少奇号森林小火车 → 天赐湖 → 观涛塔 → 绿野仙踪徒步道，呼吸负氧离子爆表的空气</td>
+          <td class="hotel-cell">汤旺河镇</td>
+        </tr>
+        <tr>
+          <td><span class="day-num">D6</span></td>
+          <td class="date-cell">7/31 周四</td>
+          <td class="desc-cell"><span class="tag tag-nature">🪨 奇石</span> <strong>汤旺河林海奇石景区</strong>（建议早8点前入园，晨雾+林海绝美）→ 下午<strong>新青国家湿地公园</strong>看白头鹤、湿地日落</td>
+          <td class="hotel-cell">汤旺河镇</td>
+        </tr>
+        <tr>
+          <td><span class="day-num">D7</span></td>
+          <td class="date-cell">8/1 周五</td>
+          <td class="desc-cell"><span class="tag tag-nature">🏞️ 峡谷</span> <strong>茅兰沟国家森林公园</strong>全日：野鸽峰观景台 → 黑龙潭瀑布 → 仙女池 → 大峡谷（游览约3-4h）→ <strong>嘉荫界江游船</strong>看中俄边境223号界碑，"一眼望两国"</td>
+          <td class="hotel-cell">嘉荫县</td>
+        </tr>
+        <tr>
+          <td><span class="day-num">D8</span></td>
+          <td class="date-cell">8/2 周六</td>
+          <td class="desc-cell"><span class="tag tag-nature">🦕 恐龙</span> 上午<strong>嘉荫恐龙国家地质公园</strong>（中国最早发现恐龙化石之地）→ 下午返回伊春途中玩<strong>上甘岭溪水国家森林公园</strong>（离市区近、木栈道平缓、溪水溯溪）</td>
+          <td class="hotel-cell">伊春市区</td>
+        </tr>
+        <tr>
+          <td><span class="day-num">D9</span></td>
+          <td class="date-cell">8/3 周日</td>
+          <td class="desc-cell"><span class="tag tag-nature">🦌 萌宠</span> <strong>金山鹿苑</strong>（下午去光线最佳，群山环绕中与梅花鹿零距离互动）→ <strong>金祖峰</strong>登山看云海日落 → 晚上回伊春市区吃散伙铁锅炖！</td>
+          <td class="hotel-cell">伊春市区</td>
+        </tr>
+        <tr>
+          <td><span class="day-num">D10</span></td>
+          <td class="date-cell">8/4 周一</td>
+          <td class="desc-cell"><span class="tag tag-flight">✈️ 返程</span> 伊春 → 哈尔滨 → 🛫 哈尔滨 → 北京，带着满肺的松香回家~</td>
+          <td class="hotel-cell">—</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="divider reveal">🌲 🌿 🍃 🌱 🌲</div>
+
+<!-- Transport -->
+<section id="transport">
+  <div class="section-header reveal">
+    <span class="icon">🚗</span>
+    <h2>交通指南</h2>
+    <p>哈尔滨 ⇄ 伊春 怎么走？</p>
+  </div>
+
+  <div class="alert alert-warning reveal">
+    <strong>⚠️ 重要：哈伊高铁通车时间待确认</strong>
+    截至2026年6月，哈伊高铁（我国最北高铁，哈尔滨→伊春最快不到2小时）仍在<strong>联调联试阶段</strong>，尚未正式开通。7月底<strong>有可能通车</strong>，也有可能仍需替代方案。<strong>出发前务必查询12306！</strong>
+  </div>
+
+  <div class="info-grid reveal">
+    <div class="info-card">
+      <div class="card-icon">🚄</div>
+      <h4>高铁（期待中）</h4>
+      <p>哈伊高铁 · 设计时速250km/h<br>哈尔滨 → 伊春 <strong>最快不到2小时</strong><br>票价预计约 ¥75-100<br><em style="color:var(--text-muted)">如已开通，这是最优选择</em></p>
+    </div>
+    <div class="info-card">
+      <div class="card-icon">🚂</div>
+      <h4>普速火车（保底）</h4>
+      <p>K字头列车 · 约7小时<br>硬座约 ¥65 · 硬卧约 ¥120<br>K1021次（凌晨出发清晨到）<br><em style="color:var(--text-muted)">高铁未开通时的备选</em></p>
+    </div>
+    <div class="info-card">
+      <div class="card-icon">🚗</div>
+      <h4>自驾 / 包车</h4>
+      <p>哈尔滨 → 伊春约 318km<br>车程约 <strong>4-5小时</strong><br>包车约 ¥400-500/天<br><em style="color:var(--text-muted)">最灵活，伊春景区间也需要车</em></p>
+    </div>
+    <div class="info-card">
+      <div class="card-icon">✈️</div>
+      <h4>飞机（备选）</h4>
+      <p>哈尔滨 → 伊春 约1小时<br>EU2747 / EU2853（非每日）<br>票价约 ¥300-500<br><em style="color:var(--text-muted)">班次有限，需提前确认</em></p>
+    </div>
+  </div>
+
+  <div class="alert alert-info reveal" style="margin-top:20px;">
+    <strong>💡 小贴士</strong>
+    北京其实有直飞伊春的航班（联航 KN5519，北京大兴 07:05→伊春 09:25，每日一班）。如果你的北京⇋哈尔滨机票还没买，可以考虑：<strong>北京直飞伊春 → 玩伊春 → 哈尔滨 → 北京</strong>，省去一程中转。
+  </div>
+</section>
+
+<div class="divider reveal">🪵 🪨 🏞️ 🦌 🪵</div>
+
+<!-- Stay -->
+<section id="stay">
+  <div class="section-header reveal">
+    <span class="icon">🏨</span>
+    <h2>住宿建议</h2>
+    <p>暑期旺季，建议提前10-15天预订！</p>
+  </div>
+
+  <div class="info-grid reveal">
+    <div class="info-card">
+      <div class="card-icon">🏙️</div>
+      <h4>哈尔滨</h4>
+      <ul>
+        <li><strong>区域</strong>：中央大街附近</li>
+        <li><strong>价格</strong>：¥300-500/晚</li>
+        <li><strong>优势</strong>：交通便利、夜生活丰富、步行可达主要景点</li>
+        <li><strong>推荐</strong>：俄式老建筑改造的精品酒店</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <div class="card-icon">🏠</div>
+      <h4>伊春市区</h4>
+      <ul>
+        <li><strong>区域</strong>：市中心 / 伊春夜市附近</li>
+        <li><strong>价格</strong>：¥200-400/晚</li>
+        <li><strong>优势</strong>：餐饮购物方便，去各景区的中转枢纽</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <div class="card-icon">🏡</div>
+      <h4>汤旺河镇</h4>
+      <ul>
+        <li><strong>区域</strong>：景区附近民宿 / 森林木屋</li>
+        <li><strong>价格</strong>：¥150-300/晚</li>
+        <li><strong>优势</strong>：离五营和石林景区最近，清晨可第一时间入园</li>
+        <li><strong>推荐</strong>：森林木屋体验！</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <div class="card-icon">🏞️</div>
+      <h4>嘉荫县</h4>
+      <ul>
+        <li><strong>区域</strong>：县城江边酒店</li>
+        <li><strong>价格</strong>：¥150-300/晚</li>
+        <li><strong>优势</strong>：毗邻黑龙江，江景房可看日出</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider reveal">🍜 🥘 🍗 🫐 🍜</div>
+
+<!-- Food -->
+<section id="food">
+  <div class="section-header reveal">
+    <span class="icon">🍜</span>
+    <h2>美食清单</h2>
+    <p>不胖三斤不许走！</p>
+  </div>
+
+  <div class="card reveal">
+    <h3 style="font-family:'Noto Serif SC',serif;color:var(--forest-deep);margin-bottom:16px;">🏙️ 哈尔滨必吃</h3>
+    <table class="food-table">
+      <thead><tr><th>美食</th><th>推荐店</th><th>参考价</th><th>备注</th></tr></thead>
+      <tbody>
+        <tr><td><strong>锅包肉</strong></td><td>老厨家</td><td>人均¥60</td><td>11点前到店，不然排队！</td></tr>
+        <tr><td><strong>马迭尔冰棍</strong></td><td>中央大街马迭尔宾馆楼下</td><td>¥5/根</td><td>奶香浓郁，人手一根</td></tr>
+        <tr><td><strong>俄式西餐</strong></td><td>华梅西餐厅 / 塔道斯 / 波特曼</td><td>人均¥100+</td><td>百年老店，红菜汤+罐焖牛肉</td></tr>
+        <tr><td><strong>哈尔滨红肠</strong></td><td>秋林里道斯</td><td>—</td><td>伴手礼首选！商委的本地人都难买</td></tr>
+        <tr><td><strong>铁锅炖</strong></td><td>山河屯铁锅炖</td><td>人均¥80</td><td>排骨锅/大鹅锅，贴饼子蘸汤</td></tr>
+        <tr><td><strong>格瓦斯</strong></td><td>秋林格瓦斯</td><td>—</td><td>"液体大面包"，发酵饮料</td></tr>
+        <tr><td><strong>道里市场小吃</strong></td><td>道里菜市场</td><td>¥10-30</td><td>排骨包子、油炸糕、羊汤</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card reveal">
+    <h3 style="font-family:'Noto Serif SC',serif;color:var(--forest-deep);margin-bottom:16px;">🌲 伊春必吃</h3>
+    <table class="food-table">
+      <thead><tr><th>美食</th><th>推荐</th><th>参考价</th><th>备注</th></tr></thead>
+      <tbody>
+        <tr><td><strong>铁锅炖</strong></td><td>伊春夜市 / 乌翠美食街</td><td>人均¥60-80</td><td>排骨锅、大鹅锅、江鱼锅，贴饼子是灵魂！</td></tr>
+        <tr><td><strong>小笨鸡炖蘑菇</strong></td><td>林家大院 等本地菜馆</td><td>人均¥50-70</td><td>跑山鸡+野生榛蘑，汤浓拌饭绝了</td></tr>
+        <tr><td><strong>山野菜</strong></td><td>各本地餐馆</td><td>人均¥30-50</td><td>刺嫩芽炒鸡蛋、柳蒿芽包子、老桑芹饺子</td></tr>
+        <tr><td><strong>松仁饼</strong></td><td>特产店/早市</td><td>¥15-25</td><td>获中华金厨金奖！</td></tr>
+        <tr><td><strong>烤冷面</strong></td><td>夜市随处可见</td><td>¥8-15</td><td>东北街头灵魂小吃</td></tr>
+        <tr><td><strong>蓝莓原浆/冻干</strong></td><td>特产店</td><td>¥30-60</td><td>6-7月是蓝莓季！</td></tr>
+        <tr><td><strong>黑龙江江鱼</strong></td><td>嘉荫县江边餐厅</td><td>人均¥60-80</td><td>新鲜捕捞，清蒸红烧皆可</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="divider reveal">🎒 🥾 🧥 🦟 🎒</div>
+
+<!-- Gear -->
+<section id="gear">
+  <div class="section-header reveal">
+    <span class="icon">🎒</span>
+    <h2>装备清单</h2>
+    <p>林区旅行，这几样千万别忘！</p>
+  </div>
+
+  <ul class="checklist reveal">
+    <li><span class="emoji">🧥</span> <span><strong>薄外套+长裤</strong><br>早晚温差超10°C，必备！</span></li>
+    <li><span class="emoji">🦟</span> <span><strong>驱蚊液</strong><br>林区蚊虫极多，含避蚊胺的更好</span></li>
+    <li><span class="emoji">🥾</span> <span><strong>防滑徒步鞋</strong><br>石林、峡谷栈道需要</span></li>
+    <li><span class="emoji">☀️</span> <span><strong>防晒三件套</strong><br>帽子+墨镜+防晒霜</span></li>
+    <li><span class="emoji">📱</span> <span><strong>离线地图</strong><br>部分林区信号弱，提前下载</span></li>
+    <li><span class="emoji">🎒</span> <span><strong>干粮+水</strong><br>景区内补给点少，自备更安心</span></li>
+    <li><span class="emoji">📷</span> <span><strong>浅色长裙</strong><br>绿色背景下拍照超仙！</span></li>
+    <li><span class="emoji">🔋</span> <span><strong>充电宝</strong><br>景区面积大，手机续航吃紧</span></li>
+    <li><span class="emoji">💊</span> <span><strong>常用药品</strong><br>肠胃药、创可贴、晕车药</span></li>
+    <li><span class="emoji">🌂</span> <span><strong>雨伞/雨衣</strong><br>山区偶有阵雨</span></li>
+  </ul>
+</section>
+
+<div class="divider reveal">💰 💴 💵 💰</div>
+
+<!-- Budget -->
+<section id="budget">
+  <div class="section-header reveal">
+    <span class="icon">💰</span>
+    <h2>预算参考</h2>
+    <p>人均花费估算（人民币）</p>
+  </div>
+
+  <div class="card reveal">
+    <table class="budget-table">
+      <thead>
+        <tr><th>项目</th><th>8天经典版</th><th>10天深度版</th><th>备注</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>✈️ 机票（北京⇋哈尔滨往返）</td><td>¥1,500-2,500</td><td>¥1,500-2,500</td><td>暑期旺季价格，早买更便宜</td></tr>
+        <tr><td>🚗 哈尔滨⇋伊春往返交通</td><td>¥200-500</td><td>¥200-500</td><td>火车¥130起，包车分摊约¥400</td></tr>
+        <tr><td>🏨 住宿</td><td>¥1,400-2,400</td><td>¥1,800-3,000</td><td>按¥200-400/晚估算</td></tr>
+        <tr><td>🎫 门票</td><td>¥400-500</td><td>¥500-600</td><td>五营¥80+汤旺河¥90+茅兰沟¥65+鹿苑¥30+其他</td></tr>
+        <tr><td>🍜 餐饮</td><td>¥800-1,200</td><td>¥1,000-1,500</td><td>东北菜份量大，性价比高</td></tr>
+        <tr class="total-row"><td><strong>合计</strong></td><td><strong>约 ¥4,300-7,100</strong></td><td><strong>约 ¥5,000-8,100</strong></td><td>不含购物</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="divider reveal">💡 ⚠️ 🌿 💡</div>
+
+<!-- Tips -->
+<section id="tips">
+  <div class="section-header reveal">
+    <span class="icon">💡</span>
+    <h2>温馨提示</h2>
+    <p>让你的旅程更顺畅</p>
+  </div>
+
+  <div class="alert alert-warning reveal">
+    <strong>🌡️ 温差大，带外套！</strong>
+    伊春夏季白天22-25°C，但早晚可能降到10°C出头。薄外套+长裤不是可选项，是<strong>必需品</strong>。
+  </div>
+  <div class="alert alert-tip reveal">
+    <strong>🦟 防蚊是头等大事</strong>
+    小兴安岭林区蚊虫真的很多！驱蚊液随身带，含避蚊胺（DEET）成分的更有效。傍晚在户外尤其要注意。
+  </div>
+  <div class="alert alert-info reveal">
+    <strong>🚗 景区之间需要车</strong>
+    伊春各景点极度分散，市区到景区1-3小时。建议在伊春<strong>包车或租车</strong>（约¥400-500/天），否则寸步难行。包车可以4人拼，很划算。
+  </div>
+  <div class="alert alert-tip reveal">
+    <strong>🎫 门票提前买</strong>
+    网上（携程/美团）提前购票通常比现场便宜。旺季部分景区限流，建议提前预约。
+  </div>
+  <div class="alert alert-info reveal">
+    <strong>📱 下载离线地图</strong>
+    茅兰沟、五营等部分林区深处手机信号很弱甚至无服务，提前下载高德/百度离线地图。
+  </div>
+  <div class="alert alert-tip reveal">
+    <strong>🐢 一天最多2个景点</strong>
+    伊春适合慢游！景点之间距离远，每个景区至少需要2-4小时。千万别贪多，一天塞3个景点只会疲于奔命。
+  </div>
+  <div class="alert alert-info reveal">
+    <strong>🍽️ 东北菜份量大</strong>
+    四个人点2-3个菜就够！第一次去的人经常点多了，一桌菜吃到怀疑人生。
+  </div>
+  <div class="alert alert-warning reveal">
+    <strong>🏨 住宿趁早订</strong>
+    7月底-8月初是伊春旅游最旺季，好的民宿和酒店被抢得很快。建议<strong>现在就开始预订</strong>！
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <span class="big-tree">🌲</span>
+  <p>在22°C的森林里追鹿、穿林海、看奇石、探峡谷<br>晚上回城吃铁锅炖——这趟伊春避暑之旅<br><strong>每一口呼吸都是纯净的松香。</strong></p>
+  <p style="margin-top:12px;color:var(--text-muted);font-size:12px;">行程策划 · 2026年7月 | 北京出发 · 伊春+哈尔滨</p>
+</footer>
+
+<script>
+  // Version switcher
+  function switchVersion(version) {
+    document.querySelectorAll('.version-tab').forEach(tab => tab.classList.remove('active'));
+    document.querySelectorAll('.itinerary-panel').forEach(panel => panel.classList.remove('active'));
+    document.querySelector(`[onclick="switchVersion('${version}')"]`).classList.add('active');
+    document.getElementById(version).classList.add('active');
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Nav scroll shadow
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Nav active link highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-inner a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      if (window.scrollY >= section.offsetTop - 120) {
+        current = section.getAttribute('id');
+      }
+    });
+    navLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+    });
+  });
+</script>
+
+</body>
+</html>
